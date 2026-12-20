@@ -72,3 +72,10 @@ test('a page announces a server of its own host over https, with no query and no
   assert.equal(announcedMcpAddress(`https://www.shop.test/${'a'.repeat(300)}`, page), null);
   assert.equal(announcedMcpAddress('/api/mcp', undefined), null);
 });
+
+test('the 300 character limit applies to the announced MCP address after removing the query and fragment', () => {
+  const page = 'https://www.shop.test/';
+  const address = page.padEnd(300, 'a');
+  assert.equal(announcedMcpAddress(`${address}?token=abc#top`, page), address);
+  assert.equal(announcedMcpAddress(`${address}a`, page), null);
+});
